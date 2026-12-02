@@ -38,11 +38,31 @@ TODO
 
 #### Description
 
-TODO
+The lab demonstrates how a cache that includes the `User-Agent` header in its cache key (via `Vary: User-Agent`) can be poisoned selectively to target a specific victim. The script extracts the victim's `User-Agent` through a malicious blog comment, identifies the reflected unkeyed header and affected script endpoint, publishes the JavaScript payload to the exploit server, and poisons the cache specifically for that victim.
+
+#### Before running the script
+
+1. Start the Academy lab and open its exploit server.
+2. Get the lab UUID from its hostname (`<LAB_UUID>.h1-web-security-academy.net`) and the exploit server UUID (`exploit-<EXPLOIT_SERVER_UUID>.exploit-server.net`).
+3. No manual configuration on the exploit server is required: the script automatically stores the malicious JavaScript payload at the discovered endpoint.
 
 #### Usage
 
-TODO
+From the repository root, with the virtual environment activated:
+
+```bash
+python targeted_wcp_using_unknown_header.py --url LAB_UUID --exploit EXPLOIT_SERVER_UUID
+```
+
+If `--url` or `--exploit` are omitted, the script prompts for them interactively.
+
+The script runs in three automated phases:
+
+1. **Find Victim User-Agent** — locates the first blog post, posts a malicious comment pointing to the exploit server, and polls its logs until the victim's `User-Agent` is captured.
+2. **Find Reflected Header** — probes a set of common unkeyed headers to detect which header is reflected and extract the target endpoint path.
+3. **Web Cache Poisoning** — uploads the JavaScript payload to the exploit server, poisons the cache using the victim's `User-Agent` and the reflected header, and monitors the exploit server logs until the victim fetches the poisoned resource.
+
+Once the lab is completed, an interactive prompt lets you either quit (`q`) or continue poisoning (`c`). Choosing `c` starts a continuous re-poisoning loop (stoppable with `Ctrl+C`), allowing manual inspection of the poisoned response through a browser or proxy.
 
 ---
 
